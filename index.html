@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.2.0/socket.io.js"></script>
+  <script>
+    const socket = io('https://cube84district360-dev-ed.my.salesforce.com/cometd/50.0');
+        
+    socket.on('connect', () => {
+      console.log('Connected to WebSocket server');
+
+      socket.emit('authenticate', {
+        username: 'd360user@enhancement22.com',
+        password: 'Winter@84',
+        securityToken: '3qx6p1MWdNDZsmcpyCzMBH93'
+      });
+    });
+
+    socket.on('salesforce-message', (message) => {
+      console.log('Received message from Salesforce:', message);
+      // Process the message as required by your application
+    });
+
+    socket.on('disconnect', () => {
+      console.log('Disconnected from WebSocket server');
+    });
+  </script>
+</head>
+<body>
+  <!-- Your HTML content here -->
+</body>
+</html>
